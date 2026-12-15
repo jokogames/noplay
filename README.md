@@ -92,11 +92,12 @@ rustup target add wasm32-unknown-unknown
 ./deploy/build-web.sh    # ~6 min la première fois ; --dev pour un essai rapide non optimisé
 ```
 
-L'essayer en local : servir le dossier, par exemple
-`cd target/deploy && python3 -m http.server` puis `http://localhost:8000/web/` (le jeu : `web/play/`).
+Essayer le jeu en local dans le navigateur : `./run.ps1 -Web` (`./run.sh --web`), sur
+`http://localhost:8000/` ; `-Debug` pour un essai rapide non optimisé.
 `?play` dans l'adresse démarre en play, `?speed=8` accélère le temps pour voir l'organisme grandir.
 
-En natif (pour travailler) : `cargo run` ; Espace bascule play / noplay, `NOPLAY_PSEUDO` donne le pseudo, `NOPLAY_SPEED` accélère le temps.
+En natif : `./run.ps1` sous Windows, `./run.sh` sous Linux et macOS, en release sauf avec `-Debug` ;
+`-Test` lance les tests, `-Help` liste les options. Espace bascule play / noplay, `NOPLAY_PSEUDO` donne le pseudo, `NOPLAY_SPEED` accélère le temps.
 L'organisme y est gardé dans le dossier temporaire du système (`noplay.organism.<pseudo>.txt`).
 
 ## Mise en ligne
