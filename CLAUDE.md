@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-project-noplay: a contemplative 2D game (Rust, Bevy 0.19, web build only for now), served at
-`/project-noplay/play/` of the maintainer's machine, under a landing page at `/project-noplay/`
+noplay: a contemplative 2D game (Rust, Bevy 0.19, web build only for now), served at
+`/noplay/play/` of the maintainer's machine, under a landing page at `/noplay/`
 (`site/index.html`). README.md (in French, like the user) says what it
 is, how to build and how it is deployed; keep it up to date with every change. The user writes in
 French: answer in French.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# project-noplay: builds and runs it, in release unless told otherwise. Windows: run.ps1.
+# No Play: builds and runs it, in release unless told otherwise. Windows: run.ps1.
 #
 #   ./run.sh                   build, then watch it live
 #   ./run.sh --pseudo Halo     the organism of that name
@@ -84,7 +84,7 @@ wait_listening() { # pid, port, what
 profile=debug
 release_arg=()
 if $release; then profile=release; release_arg=(--release); fi
-exe=target/$profile/project-noplay
+exe=target/$profile/noplay
 
 if $check || $test; then
     if $check; then
@@ -115,8 +115,8 @@ if $web; then
         cp -r web/. "$site/"
         # The site's shared script only exists on jokogames.com.
         sed 's|"/shared/|"https://jokogames.com/shared/|g' web/index.html >"$site/index.html"
-        wasm-bindgen --target web --no-typescript --out-dir "$site" --out-name project-noplay \
-            "target/wasm32-unknown-unknown/$web_dir/project-noplay.wasm"
+        wasm-bindgen --target web --no-typescript --out-dir "$site" --out-name noplay \
+            "target/wasm32-unknown-unknown/$web_dir/noplay.wasm"
     fi
     if $build_only; then exit 0; fi
     [[ -f "$site/index.html" ]] || die "$site is missing: run without --skip-build"

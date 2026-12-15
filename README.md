@@ -1,11 +1,11 @@
-# project-noplay
+# noplay
 
 Un jeu auquel on ne joue pas. Un être minuscule, entre l'organisme unicellulaire et le petit
 robot, dérive dans une eau vue du dessus. Il rencontre d'autres petits êtres et les assimile :
 chacun devient une partie de lui, placée en harmonie avec celles qu'il porte déjà.
 
-En ligne : `https://<domaine>/project-noplay/` (page d'accueil, bouton « Jouer dans le navigateur »)
-et le jeu à `https://<domaine>/project-noplay/play/`, sur la machine des autres jeux du studio.
+En ligne : `https://<domaine>/noplay/` (page d'accueil, bouton « Jouer dans le navigateur »)
+et le jeu à `https://<domaine>/noplay/play/`, sur la machine des autres jeux du studio.
 
 ## Ce qu'il y a dedans
 
@@ -65,7 +65,7 @@ Pensé pour un téléphone, tenu en portrait ou en paysage, et la rotation en co
 
 ## Technique
 
-Rust et Bevy 0.19 (la même pile que project-racing), en 2D : des disques remplis (maillages
+Rust et Bevy 0.19 (la même pile que racing), en 2D : des disques remplis (maillages
 partagés, dont un à bord adouci pour les halos) et des tracés au gizmo pour les membranes, cils,
 engrenages ; HDR et bloom pour les lueurs. Pas de serveur : des fichiers statiques.
 
@@ -102,26 +102,26 @@ L'organisme y est gardé dans le dossier temporaire du système (`noplay.organis
 
 ## Mise en ligne
 
-Comme project-racing : Apache sur la machine, la page d'accueil servie sous `/project-noplay/`, le jeu
-sous `/project-noplay/play/`.
+Comme racing : Apache sur la machine, la page d'accueil servie sous `/noplay/`, le jeu
+sous `/noplay/play/`.
 
 **À faire une fois, dans GitHub** (Settings → Secrets and variables → Actions) :
 
 1. Secret `DEPLOY_HOST` = le domaine de la machine (une variable `DEPLOY_HOST` marche aussi).
 2. Secret `DEPLOY_SSH_KEY` = une clé privée que root accepte sur cette machine (la même que pour
-   project-mmo convient).
+   mmo convient).
 3. Secret `DEPLOY_USER`, facultatif : l'utilisateur de connexion, `root` par défaut (la première
    mise en place en a besoin).
 
 Puis pousser un tag de version (`v` + la version de `Cargo.toml`, par exemple `v0.1.0`) : le
 workflow **CI** construit la version web (job **Build**) puis la met en ligne (job **Deploy**). Il
 ne tourne sur rien d'autre qu'un tag. Une fois en ligne, il publie la release GitHub du même tag, avec la version web en archive. Le premier déploiement prépare la machine
-(`deploy/setup.sh` : le dossier `/var/www/html/project-noplay`, `/etc/apache2/project-noplay.conf`
+(`deploy/setup.sh` : le dossier `/var/www/html/noplay`, `/etc/apache2/project-noplay.conf`
 inclus dans le virtual host TLS, vérifié par `apache2ctl configtest` et annulé s'il échoue) ; les
 suivants ne font que remplacer les fichiers (`deploy/install.sh`).
 
 Depuis une machine Linux ou macOS : `./deploy/deploy.sh --server root@<domaine>`.
 
 Prérequis côté machine : Apache avec un virtual host `*:443` (le certificat existe déjà pour
-project-racing), `mod_alias` ; `mod_headers` et `mod_deflate` si disponibles (le module wasm fait
+racing), `mod_alias` ; `mod_headers` et `mod_deflate` si disponibles (le module wasm fait
 14 Mo, 4,5 Mo compressé).

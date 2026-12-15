@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sets the machine up for project-noplay, once: run as root by the CI workflow's Deploy job (or
+# Sets the machine up for No Play, once: run as root by the CI workflow's Deploy job (or
 # deploy/deploy.sh) just before install.sh, from the unpacked archive. Once the machine is set up
 # it says so and does nothing.
 #

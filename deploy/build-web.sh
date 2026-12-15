@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-NAME=project-noplay
+NAME=noplay
 profile=web
 [[ "${1:-}" == "--dev" ]] && profile=dev
 

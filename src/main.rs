@@ -1,4 +1,4 @@
-//! project-noplay: a contemplative game in which nobody has to play.
+//! noplay: a contemplative game in which nobody has to play.
 //!
 //! A tiny being, half single cell and half machine, drifts through a 2D world seen from above. It
 //! meets other small organisms and assimilates them: each one becomes a part of it, placed in
@@ -19,6 +19,8 @@ mod save;
 mod shape;
 #[cfg(not(target_arch = "wasm32"))]
 mod update;
+#[cfg(not(target_arch = "wasm32"))]
+mod window_icon;
 
 use bevy::camera::{Hdr, ScalingMode};
 use bevy::core_pipeline::tonemapping::Tonemapping;
@@ -36,8 +38,10 @@ fn main() {
         update::look_in_background();
         bridge::speed_from_env();
     }
-    App::new()
-        .insert_resource(ClearColor(WATER))
+    let mut app = App::new();
+    #[cfg(not(target_arch = "wasm32"))]
+    app.add_plugins(window_icon::WindowIconPlugin);
+    app.insert_resource(ClearColor(WATER))
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "No Play".into(),

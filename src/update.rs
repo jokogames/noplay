@@ -10,7 +10,7 @@ use bevy::log::{debug, info, warn};
 use velopack::sources::GithubSource;
 use velopack::{UpdateCheck, UpdateManager, VelopackApp};
 
-const REPOSITORY: &str = "https://github.com/jokogames/project-noplay";
+const REPOSITORY: &str = "https://github.com/jokogames/noplay";
 
 /// Velopack's own moments, before anything else: when the installer, the updater or the
 /// uninstaller runs the game with its own arguments, it does what they ask and exits; on a normal

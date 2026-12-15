@@ -1,4 +1,4 @@
-# project-noplay: builds and runs it, in release unless told otherwise. Linux and macOS: run.sh.
+# No Play: builds and runs it, in release unless told otherwise. Linux and macOS: run.sh.
 #
 #   ./run.ps1                 build, then watch it live
 #   ./run.ps1 --pseudo Halo   the organism of that name
@@ -103,7 +103,7 @@ function Wait-Listening($process, $port, $what) {
 
 $profileDir = if ($release) { 'release' } else { 'debug' }
 $releaseArg = @(if ($release) { '--release' })
-$exe = "target/$profileDir/project-noplay.exe"
+$exe = "target/$profileDir/noplay.exe"
 
 $oldJobs = $env:CARGO_BUILD_JOBS
 $oldThreads = $env:RUST_TEST_THREADS
@@ -145,8 +145,8 @@ try {
             # The site's shared script only exists on jokogames.com.
             $page = [IO.File]::ReadAllText("$site/index.html").Replace('"/shared/', '"https://jokogames.com/shared/')
             [IO.File]::WriteAllText("$site/index.html", $page)
-            wasm-bindgen --target web --no-typescript --out-dir $site --out-name project-noplay `
-                "target/wasm32-unknown-unknown/$webDir/project-noplay.wasm"
+            wasm-bindgen --target web --no-typescript --out-dir $site --out-name noplay `
+                "target/wasm32-unknown-unknown/$webDir/noplay.wasm"
             if ($LASTEXITCODE -ne 0) { throw 'wasm-bindgen failed' }
         }
         if ($buildOnly) { return }

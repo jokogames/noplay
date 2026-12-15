@@ -27,9 +27,9 @@ env:
   CARGO_TERM_COLOR: always
   # The game and the server: their binaries (the release's file names start with them) and what
   # cargo builds each with.
-  APP: project-noplay
+  APP: noplay
   SERVER: ""
-  GAME_ARGS: --bin project-noplay
+  GAME_ARGS: --bin noplay
   SERVER_ARGS: ""
   PACK_ID: NoPlay
   PACK_TITLE: No Play
@@ -131,7 +131,7 @@ jobs:
           mkdir -p pack dist
           cp "target/release/$APP.exe" pack/
           "$USERPROFILE/.dotnet/tools/vpk" pack --packId "$PACK_ID" --packVersion "$VERSION" \
-            --packTitle "$PACK_TITLE" --packAuthors "Joko Games" --channel win-x64 \
+            --packTitle "$PACK_TITLE" --packAuthors "Joko Games" --channel win-x64 --icon logo/icon.ico \
             --packDir pack --mainExe "$APP.exe" --outputDir velopack
           ls -l velopack
 
@@ -193,7 +193,7 @@ jobs:
           mkdir -p pack dist
           cp "target/release/$APP" pack/
           vpk pack --packId "$PACK_ID" --packVersion "$VERSION" \
-            --packTitle "$PACK_TITLE" --packAuthors "Joko Games" --channel linux-x64 \
+            --packTitle "$PACK_TITLE" --packAuthors "Joko Games" --channel linux-x64 --icon logo/icon-512.png \
             --packDir pack --mainExe "$APP" --outputDir velopack
           ls -l velopack
 
@@ -248,7 +248,7 @@ jobs:
           mkdir -p pack dist
           cp "target/release/$APP" pack/
           vpk pack --packId "$PACK_ID" --packVersion "$VERSION" \
-            --packTitle "$PACK_TITLE" --packAuthors "Joko Games" --channel osx-arm64 \
+            --packTitle "$PACK_TITLE" --packAuthors "Joko Games" --channel osx-arm64 --icon logo/icon.icns \
             --packDir pack --mainExe "$APP" --outputDir velopack
           ls -l velopack
 

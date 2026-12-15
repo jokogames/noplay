@@ -8,6 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The machine keeps the game under the name it was set up with, which its old address still has.
 NAME=project-noplay
 server=
 key="$HOME/.ssh/id_ed25519"
@@ -35,7 +36,7 @@ ssh -i "$key" -o BatchMode=yes "$server" "set -e; rm -rf /tmp/$NAME-deploy; mkdi
 host="${server##*@}"
 url="https://$host/noplay/"
 page=$(curl -s -o /dev/null -w '%{http_code}' "$url")
-module=$(curl -s -I -o /dev/null -w '%{http_code} (%{content_type})' "${url}play/${NAME}_bg.wasm")
+module=$(curl -s -I -o /dev/null -w '%{http_code} (%{content_type})' "${url}play/noplay_bg.wasm")
 echo "page $page, module $module"
 [[ "$page" == 200 && "$module" == 200* ]] || { echo "the page or its module did not answer 200" >&2; exit 1; }
 old=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://$host/$NAME/play/")

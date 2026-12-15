@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>project-noplay</title>
+  <title>No Play</title>
   <meta name="description" content="Un organisme minuscule dérive et assimile ce qu'il rencontre. Il n'y a rien à faire.">
   <meta name="theme-color" content="#03080b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="noplay">
+  <meta name="apple-mobile-web-app-title" content="No Play">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2388e0d0' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e8fff8'/%3E%3C/svg%3E">
-  <link rel="modulepreload" href="./project-noplay.js">
-  <link rel="preload" href="./project-noplay_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="./noplay.js">
+  <link rel="preload" href="./noplay_bg.wasm" as="fetch" type="application/wasm" crossorigin>
   <style>
     :root {
       --water: #03080b;
@@ -337,7 +337,7 @@
     });
 
     async function start(loading) {
-      const game = await import("./project-noplay.js");
+      const game = await import("./noplay.js");
       try {
         await game.default();
       } catch (error) {

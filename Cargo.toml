@@ -1,5 +1,5 @@
 [package]
-name = "project-noplay"
+name = "noplay"
 version = "0.2.1"
 edition = "2024"
 license = "Unlicense"
@@ -35,6 +35,9 @@ bevy = { version = "0.19.1", default-features = false, features = [
 # CI is pinned to the same version.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 velopack = "=1.3.39-g8d2844f"
+# The window's icon (src/window_icon.rs): Bevy has no setting for it, so it is given to winit, in the
+# version Bevy uses, adding none of its features.
+winit = { version = "0.30.13", default-features = false }
 
 # Natively, a window on Linux needs one of these two.
 [target.'cfg(all(not(target_arch = "wasm32"), target_os = "linux"))'.dependencies]
@@ -44,6 +47,10 @@ bevy = { version = "0.19.1", default-features = false, features = ["x11", "wayla
 bevy = { version = "0.19.1", default-features = false, features = ["web"] }
 wasm-bindgen = "=0.2.130"
 web-sys = { version = "0.3", features = ["Window", "Storage"] }
+
+# The program's icon on Windows (build.rs).
+[build-dependencies]
+winresource = "0.1"
 
 [profile.dev.package."*"]
 opt-level = 2

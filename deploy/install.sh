@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs a new build of project-noplay on a machine setup.sh has prepared. Runs as root, from the
+# Installs a new build of No Play on a machine setup.sh has prepared. Runs as root, from the
 # directory the archive was unpacked into. It replaces the web directory and nothing else: built
 # beside the old one and swapped in, so nobody loading the page meanwhile gets half a module.
 set -eu
