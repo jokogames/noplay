@@ -3277,6 +3277,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "610a5acd306ec67f907abe5567859a3c693fb9886eb1f012ab8f2a47bef3db51"
 
 [[package]]
+name = "noplay"
+version = "0.3.0"
+dependencies = [
+ "bevy",
+ "velopack",
+ "wasm-bindgen",
+ "web-sys",
+ "winit",
+ "winresource",
+]
+
+[[package]]
 name = "normpath"
 version = "1.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3881,18 +3893,6 @@ name = "profiling"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
-
-[[package]]
-name = "noplay"
-version = "0.2.1"
-dependencies = [
- "bevy",
- "velopack",
- "wasm-bindgen",
- "web-sys",
- "winit",
- "winresource",
-]
 
 [[package]]
 name = "pxfm"
